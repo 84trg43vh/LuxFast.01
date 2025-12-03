@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxFast | MP4 para MP3</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- APENAS UMA VEZ o Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-wave-square"></i>
+                    <span>LuxFast</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> Como funciona</a></li>
+                    <li><a href="#"><i class="fas fa-star"></i> Recursos</a></li>
+                    <li><a href="#"><i class="fas fa-shield-alt"></i> Segurança</a></li>
+                </ul>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Converta <span class="highlight">MP4 para MP3</span> em segundos</h1>
+                    <p class="hero-subtitle">Extraia áudio de vídeos com qualidade superior. Rápido, seguro e 100% gratuito!</p>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <i class="fas fa-bolt"></i>
+                            <span class="stat-number">Super Rápido</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-lock"></i>
+                            <span class="stat-number">Privacidade</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-infinity"></i>
+                            <span class="stat-number">Sem Limites</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="visual-container">
+                        <div class="audio-wave">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                        <div class="format-conversion">
+                            <div class="format-box mp4-format">
+                                <i class="fas fa-file-video"></i>
+                                <span>MP4</span>
+                            </div>
+                            <div class="conversion-arrow">
+                                <i class="fas fa-long-arrow-alt-right"></i>
+                            </div>
+                            <div class="format-box mp3-format">
+                                <i class="fas fa-file-audio"></i>
+                                <span>MP3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Área de Conversão -->
+            <section class="converter-section">
+                <div class="converter-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-magic"></i> Conversor de Vídeo</h2>
+                        <p>Arraste e solte seu arquivo MP4 ou clique para selecionar</p>
+                    </div>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>Solte seu arquivo MP4 aqui</h3>
+                        <p>Ou clique para procurar</p>
+                        <input type="file" id="fileInput" accept=".mp4,.avi,.mov,.mkv,.webm,.m4v,.flv,.wmv,.3gp,.mpeg,.mpg">
+                        <div class="upload-info">
+                            <p><i class="fas fa-info-circle"></i> Tamanho máximo: 500MB. Formatos suportados: MP4, AVI, MOV, MKV, WEBM, MPG, etc.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="file-info" id="fileInfo">
+                        <div class="file-details">
+                            <div class="file-icon">
+                                <i class="fas fa-file-video"></i>
+                            </div>
+                            <div class="file-text">
+                                <h4 id="fileName">Nenhum arquivo selecionado</h4>
+                                <p id="fileSize">Tamanho do arquivo aparecerá aqui</p>
+                            </div>
+                            <button class="remove-btn" id="removeFile">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Configurações de conversão -->
+                    <div class="conversion-settings">
+                        <h3><i class="fas fa-sliders-h"></i> Configurações de Áudio</h3>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label for="bitrate">Qualidade do Áudio</label>
+                                <select id="bitrate">
+                                    <option value="128">Padrão (128 kbps)</option>
+                                    <option value="192">Alta (192 kbps)</option>
+                                    <option value="256">Superior (256 kbps)</option>
+                                    <option value="320">Máxima (320 kbps)</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="trim">Cortar Áudio (opcional)</label>
+                                <div class="trim-options">
+                                    <input type="checkbox" id="enableTrim">
+                                    <label for="enableTrim">Ativar corte</label>
+                                    <div class="trim-inputs">
+                                        <input type="number" id="startTime" placeholder="Início (seg)" min="0">
+                                        <input type="number" id="endTime" placeholder="Fim (seg)" min="1">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Botão de conversão -->
+                    <div class="action-buttons">
+                        <button class="btn-convert" id="convertBtn">
+                            <i class="fas fa-play-circle"></i> Converter para MP3
+                        </button>
+                        <button class="btn-secondary" id="cancelBtn" disabled>
+                            <i class="fas fa-times-circle"></i> Cancelar
+                        </button>
+                    </div>
+                    
+                    <!-- Resultado da conversão -->
+                    <div class="result-section" id="resultSection">
+                        <div class="result-header">
+                            <h3><i class="fas fa-music"></i> Seu MP3 está pronto!</h3>
+                            <p>Faça o download do seu arquivo convertido</p>
+                        </div>
+                        <div class="result-content">
+                            <div class="result-file">
+                                <div class="result-icon">
+                                    <i class="fas fa-file-audio"></i>
+                                </div>
+                                <div class="result-details">
+                                    <h4 id="resultFileName">audio-convertido.mp3</h4>
+                                    <p id="resultFileSize">Tamanho: -- MB</p>
+                                    <div class="audio-player">
+                                        <!-- ADICIONE PLAYSINLINE AQUI -->
+                                        <audio controls id="audioPlayer" playsinline></audio>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="result-actions">
+                                <button class="btn-download" id="downloadBtn">
+                                    <i class="fas fa-download"></i> Baixar MP3
+                                </button>
+                                <button class="btn-secondary" id="convertAnother">
+                                    <i class="fas fa-redo"></i> Converter outro
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recursos -->
+            <section class="features">
+                <h2 class="section-title">Por que escolher nosso conversor?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Conversão Rápida</h3>
+                        <p>Processamento otimizado para converter seus arquivos em questão de segundos.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Seguro e Privado</h3>
+                        <p>Seus arquivos são processados localmente e nunca são enviados para nossos servidores.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h3>Alta Qualidade</h3>
+                        <p>Extraímos áudio com a máxima qualidade possível, sem perdas perceptíveis.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Totalmente Responsivo</h3>
+                        <p>Funciona perfeitamente em qualquer dispositivo: celular, tablet ou desktop.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-wave-square"></i>
+                        <span>LuxFast</span>
+                    </div>
+                    <p>O conversor de vídeo para áudio mais rápido e seguro da web.</p>
+                    <div class="social-links">
+                        <!-- Links sociais podem ser adicionados aqui -->
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#">Início</a></li>
+                        <li><a href="#">Sobre nós</a></li>
+                        <li><a href="#">Recursos</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Central de Ajuda</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 LuxFast. Todos os direitos reservados.</p>
+                <p>Criado por LUXCODE Progamation's</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de instruções -->
+    <div class="modal" id="instructionsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-info-circle"></i> Como usar o conversor</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ol class="instructions-list">
+                    <li>Selecione um arquivo de vídeo (MP4, AVI, MOV, MKV ou WEBM)</li>
+                    <li>Ajuste as configurações de qualidade se necessário</li>
+                    <li>Clique em "Converter para MP3"</li>
+                    <li>Aguarde o processamento (é rápido!)</li>
+                    <li>Faça o download do seu arquivo MP3</li>
+                </ol>
+                <div class="note">
+                    <p><strong>Nota:</strong> Este conversor funciona completamente no seu navegador. Seus arquivos nunca são enviados para servidores externos, garantindo total privacidade.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMPORTANTE: APENAS UM SCRIPT.JS -->
+    <script src="script.js"></script>
+</body>
+</html>
